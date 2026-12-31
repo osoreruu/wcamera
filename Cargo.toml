@@ -1,0 +1,26 @@
+[package]
+name = "wcamera"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+description = "Blazing-fast webcam preview directly to your screen"
+license = "MIT"
+repository = "https://github.com/osoreruu/wcamera"
+readme = "README.md"
+keywords = ["webcam", "camera", "v4l2", "preview", "video"]
+categories = ["multimedia::video", "gui"]
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+nokhwa = { version = "0.10", default-features = false, features = ["input-native"] }
+softbuffer = "0.4"
+winit = "0.30"
+zune-jpeg = "0.5"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true
